@@ -1,0 +1,15 @@
+{
+  "name": "TMP36",
+  "author": "Dwij Joshi (Wokwi community TMP36 pattern)",
+  "pins": ["GND", "VCC", "", "OUT"],
+  "controls": [
+    {
+      "id": "temperature",
+      "label": "Temperature (C)",
+      "type": "range",
+      "min": -40,
+      "max": 125,
+      "step": 1
+    }
+  ]
+}

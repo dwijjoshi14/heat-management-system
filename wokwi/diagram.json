@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "author": "Dwij Joshi",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 90, "left": -330, "attrs": {} },
+    { "type": "wokwi-lcd1602", "id": "lcd1", "top": -230, "left": 10, "attrs": { "pins": "full", "background": "blue", "color": "white" } },
+    { "type": "wokwi-led-strip", "id": "strip1", "top": -240, "left": 280, "attrs": { "pixels": "80", "pixelSize": "2020" } },
+    { "type": "chip-tmp36", "id": "tmp1", "top": 40, "left": 330, "attrs": { "temperature": "25" } },
+    { "type": "wokwi-logic-analyzer", "id": "la1", "top": 190, "left": 310, "attrs": { "bufferSize": "20000", "channelNames": "FAN_PWM", "triggerMode": "off" } },
+    { "type": "wokwi-text", "id": "note1", "top": 330, "left": -290, "attrs": { "text": "TMP36 = heat management system: click the TMP36 to set temperature.\nFan PWM on D6 (PMOS inverted). Wokwi has no DC fan part: open the Logic Analyzer to see the duty." } }
+  ],
+  "connections": [
+    [ "lcd1:VSS", "uno:GND.1", "black", [] ],
+    [ "lcd1:VDD", "uno:5V", "red", [] ],
+    [ "lcd1:V0", "uno:GND.1", "black", [] ],
+    [ "lcd1:RS", "uno:12", "green", [] ],
+    [ "lcd1:RW", "uno:GND.1", "black", [] ],
+    [ "lcd1:E", "uno:11", "green", [] ],
+    [ "lcd1:D4", "uno:5", "blue", [] ],
+    [ "lcd1:D5", "uno:4", "blue", [] ],
+    [ "lcd1:D6", "uno:3", "blue", [] ],
+    [ "lcd1:D7", "uno:2", "blue", [] ],
+    [ "lcd1:A", "uno:5V", "red", [] ],
+    [ "lcd1:K", "uno:GND.1", "black", [] ],
+    [ "strip1:VDD", "uno:5V", "red", [] ],
+    [ "strip1:VSS", "uno:GND.2", "black", [] ],
+    [ "strip1:DIN", "uno:9", "orange", [] ],
+    [ "tmp1:VCC", "uno:5V", "red", [] ],
+    [ "tmp1:GND", "uno:GND.2", "black", [] ],
+    [ "tmp1:OUT", "uno:A0", "purple", [] ],
+    [ "la1:GND", "uno:GND.2", "black", [] ],
+    [ "la1:D0", "uno:6", "orange", [] ]
+  ],
+  "dependencies": {}
+}

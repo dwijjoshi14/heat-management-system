@@ -1,0 +1,9 @@
+# Wokwi for VS Code and Wokwi CLI configuration.
+# The browser project uses sketch.ino, diagram.json, libraries.txt and the
+# tmp36 custom chip directly. For VS Code, build the sketch first:
+#   arduino-cli compile --fqbn arduino:avr:uno --output-dir build .
+# then start Wokwi with this file.
+[wokwi]
+version = 1
+firmware = "build/sketch.ino.hex"
+elf = "build/sketch.ino.elf"

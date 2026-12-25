@@ -18,6 +18,26 @@ PWM control logic.
 
 ![Tinkercad Circuit](docs/circuit-screenshot.png)
 
+### Run it online in Wokwi
+
+A real Wokwi circuit lives in [`wokwi/`](wokwi/). It runs the same sketch as
+`arduino/heat_management_system.ino` on an Arduino Uno with a TMP36, the 16x2
+LCD, the 80 pixel NeoPixel strip and a logic analyzer on the fan PWM pin.
+
+![Heat Management System running in Wokwi at 70 C](wokwi/simulation.png)
+
+**Run steps:**
+1. Open the [Wokwi Arduino Uno editor](https://wokwi.com/projects/new/arduino-uno).
+2. Copy `wokwi/sketch.ino` into the sketch tab and `wokwi/diagram.json` into the diagram tab.
+3. Open the file menu (three dots next to the tabs) and upload `wokwi/libraries.txt`, `wokwi/tmp36.chip.c` and `wokwi/tmp36.chip.json`.
+4. Press Start. Click the TMP36 breakout and move the temperature slider: at 70 C the LCD shows `Temp: 69.7C` and `Fan: 70%` and the strip turns yellow.
+
+Wokwi has no public link for this project yet because it needs a signed in Wokwi account to save. The wiring table, notes and run steps are in [`wokwi/README.md`](wokwi/README.md).
+
+**Honest notes:** Wokwi has no built in TMP36, so `wokwi/tmp36.chip.c` adds one with the real transfer function. Wokwi has no DC fan part, so the fan output on D6 is shown on the logic analyzer instead of a spinning fan. The sketch is unchanged from `arduino/heat_management_system.ino`.
+
+Portfolio story: [Heat Management System](https://dwijjoshi14.github.io/#/work/heat-management-system)
+
 ---
 
 ## Hardware Components
@@ -57,6 +77,14 @@ heat-management-system/
 │   └── logic_test.cpp               # Standalone C++ logic validator
 ├── docs/
 │   └── circuit-screenshot.png       # Tinkercad circuit diagram
+├── wokwi/
+│   ├── sketch.ino                   # Same sketch, runnable in Wokwi
+│   ├── diagram.json                 # Uno, LCD, strip, TMP36 chip, logic analyzer
+│   ├── libraries.txt                # LiquidCrystal, Adafruit NeoPixel
+│   ├── tmp36.chip.c / .json         # Custom TMP36 chip with temperature slider
+│   ├── wokwi.toml                   # Wokwi for VS Code and CLI config
+│   ├── simulation.png               # Screenshot of the Wokwi run
+│   └── README.md                    # Wiring table and run steps
 └── README.md
 
 ---
@@ -79,6 +107,9 @@ g++ cpp/logic_test.cpp -o logic_test
 **Tinkercad Simulation:**  
 [Open in Tinkercad](https://www.tinkercad.com/things/igX56ItLXMR/editel?returnTo=%2Fdashboard%2Fdesigns%2Fcircuits&sharecode=s1t_jXN0cw4ySMpIfoLUnAYgQ14Vl8PguBWeMuE1_U8)
 
+**Wokwi Simulation:**  
+[Run the files in Wokwi](https://wokwi.com/projects/new/arduino-uno) — follow the steps in [`wokwi/README.md`](wokwi/README.md)
+
 ---
 
 ## What I'd Improve Next
@@ -94,4 +125,4 @@ g++ cpp/logic_test.cpp -o logic_test
 
 ## Built With
 
-`C++` · `Arduino` · `Tinkercad` · `PWM` · `ADC` · `LiquidCrystal` · `Adafruit NeoPixel`
+`C++` · `Arduino` · `Tinkercad` · `Wokwi` · `PWM` · `ADC` · `LiquidCrystal` · `Adafruit NeoPixel`

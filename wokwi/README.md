@@ -8,8 +8,14 @@ an 80 pixel NeoPixel strip and a logic analyzer on the fan PWM pin.
 
 ## Run it in Wokwi
 
-There is no public Wokwi link yet: Wokwi needs a signed in account to save a
-project. To run the files right now:
+[![Run in Wokwi](https://img.shields.io/badge/Wokwi-Run%20the%20circuit-0091DD?style=flat-square)](https://wokwi.com/projects/484356379622019073)
+
+**Run the public project:** https://wokwi.com/projects/484356379622019073
+
+This is a real Wokwi circuit you can press play on. Open the link and press the
+green Start button; the wiring and sketch are already loaded.
+
+To run the same files yourself in a blank Wokwi project:
 
 1. Open the Wokwi Arduino Uno editor: https://wokwi.com/projects/new/arduino-uno
 2. Copy `sketch.ino` into the sketch tab and `diagram.json` into the diagram tab.

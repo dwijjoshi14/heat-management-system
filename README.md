@@ -20,19 +20,24 @@ PWM control logic.
 
 ### Run it online in Wokwi
 
-A real Wokwi circuit lives in [`wokwi/`](wokwi/). It runs the same sketch as
+[![Run in Wokwi](https://img.shields.io/badge/Wokwi-Run%20the%20circuit-0091DD?style=flat-square)](https://wokwi.com/projects/484356379622019073)
+
+**Run it in Wokwi:** https://wokwi.com/projects/484356379622019073
+
+This is a real Wokwi circuit you can press play on. It runs the same sketch as
 `arduino/heat_management_system.ino` on an Arduino Uno with a TMP36, the 16x2
-LCD, the 80 pixel NeoPixel strip and a logic analyzer on the fan PWM pin.
+LCD, the 80 pixel NeoPixel strip and a logic analyzer on the fan PWM pin. Open
+the link above and press the green Start button.
 
 ![Heat Management System running in Wokwi at 70 C](wokwi/simulation.png)
 
-**Run steps:**
-1. Open the [Wokwi Arduino Uno editor](https://wokwi.com/projects/new/arduino-uno).
-2. Copy `wokwi/sketch.ino` into the sketch tab and `wokwi/diagram.json` into the diagram tab.
-3. Open the file menu (three dots next to the tabs) and upload `wokwi/libraries.txt`, `wokwi/tmp36.chip.c` and `wokwi/tmp36.chip.json`.
-4. Press Start. Click the TMP36 breakout and move the temperature slider: at 70 C the LCD shows `Temp: 69.7C` and `Fan: 70%` and the strip turns yellow.
+**What to try:**
+1. Press Start, then click the TMP36 breakout and move the temperature slider.
+2. At the default 25 C the LCD reads `Temp: 24.8C` and `Fan: 0%`, and the strip is blue.
+3. At 70 C the LCD reads `Temp: 69.7C` and `Fan: 70%`, and the strip turns yellow.
+4. Open the Logic Analyzer panel and watch `D0` on pin D6 for the fan PWM duty.
 
-Wokwi has no public link for this project yet because it needs a signed in Wokwi account to save. The wiring table, notes and run steps are in [`wokwi/README.md`](wokwi/README.md).
+The same files are in [`wokwi/`](wokwi/) if you want to run them in Wokwi for VS Code or the Wokwi CLI. The wiring table and notes are in [`wokwi/README.md`](wokwi/README.md).
 
 **Honest notes:** Wokwi has no built in TMP36, so `wokwi/tmp36.chip.c` adds one with the real transfer function. Wokwi has no DC fan part, so the fan output on D6 is shown on the logic analyzer instead of a spinning fan. The sketch is unchanged from `arduino/heat_management_system.ino`.
 
@@ -108,7 +113,7 @@ g++ cpp/logic_test.cpp -o logic_test
 [Open in Tinkercad](https://www.tinkercad.com/things/igX56ItLXMR/editel?returnTo=%2Fdashboard%2Fdesigns%2Fcircuits&sharecode=s1t_jXN0cw4ySMpIfoLUnAYgQ14Vl8PguBWeMuE1_U8)
 
 **Wokwi Simulation:**  
-[Run the files in Wokwi](https://wokwi.com/projects/new/arduino-uno) — follow the steps in [`wokwi/README.md`](wokwi/README.md)
+[Run it in Wokwi](https://wokwi.com/projects/484356379622019073) — the public project is saved and ready to run. The files are in [`wokwi/`](wokwi/) and the notes are in [`wokwi/README.md`](wokwi/README.md).
 
 ---
 

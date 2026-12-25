@@ -10,6 +10,23 @@ PWM control logic.
 > University, Fall 2025.  
 > Team: Dwij Joshi · Abed Alabbar · Mueez Ahmad Nauman · Melika Olfatian
 
+## Live demo: run it in Wokwi
+
+[![Run in Wokwi](https://img.shields.io/badge/Wokwi-Run%20the%20circuit-0091DD?style=flat-square)](https://wokwi.com/projects/484356379622019073)
+
+**Run it in Wokwi:** https://wokwi.com/projects/484356379622019073
+
+This is a real Wokwi circuit you can press play on. It runs the same sketch as `arduino/heat_management_system.ino` on an Arduino Uno with a TMP36 on A0, the 16x2 LCD, the 80 pixel NeoPixel strip and the fan PWM on D6.
+
+[![Heat Management System running in Wokwi at 70 C](wokwi/simulation.png)](https://wokwi.com/projects/484356379622019073)
+
+- **What is real:** the Arduino sketch, the TMP36 transfer function, the LCD, the NeoPixel strip and the PWM duty on D6, all running in the Wokwi simulator.
+- **What is simulated:** the whole circuit is simulated; no physical board is connected. Wokwi has no DC fan part, so the fan output is shown on the logic analyzer and through the LCD percent readout instead of a spinning fan.
+- **How to run:** open the Wokwi link and press the green Start button. Click the TMP36 breakout and move the temperature slider; open the Logic Analyzer to watch the PWM on D6. The files are in [`wokwi/`](wokwi/README.md) and the wiring table is in [`wokwi/README.md`](wokwi/README.md).
+- **Also in Tinkercad:** the original Tinkercad circuit and the group's recorded run are under Demo below.
+
+Story page: https://dwijjoshi14.github.io/#/work/heat-management-system · Portfolio: https://dwijjoshi14.github.io/
+
 ---
 
 ## Demo
@@ -18,30 +35,16 @@ PWM control logic.
 
 ![Tinkercad Circuit](docs/circuit-screenshot.png)
 
-### Run it online in Wokwi
+### What to try in Wokwi
 
-[![Run in Wokwi](https://img.shields.io/badge/Wokwi-Run%20the%20circuit-0091DD?style=flat-square)](https://wokwi.com/projects/484356379622019073)
-
-**Run it in Wokwi:** https://wokwi.com/projects/484356379622019073
-
-This is a real Wokwi circuit you can press play on. It runs the same sketch as
-`arduino/heat_management_system.ino` on an Arduino Uno with a TMP36, the 16x2
-LCD, the 80 pixel NeoPixel strip and a logic analyzer on the fan PWM pin. Open
-the link above and press the green Start button.
-
-![Heat Management System running in Wokwi at 70 C](wokwi/simulation.png)
-
-**What to try:**
 1. Press Start, then click the TMP36 breakout and move the temperature slider.
 2. At the default 25 C the LCD reads `Temp: 24.8C` and `Fan: 0%`, and the strip is blue.
 3. At 70 C the LCD reads `Temp: 69.7C` and `Fan: 70%`, and the strip turns yellow.
 4. Open the Logic Analyzer panel and watch `D0` on pin D6 for the fan PWM duty.
 
-The same files are in [`wokwi/`](wokwi/) if you want to run them in Wokwi for VS Code or the Wokwi CLI. The wiring table and notes are in [`wokwi/README.md`](wokwi/README.md).
+The same files are in [`wokwi/`](wokwi/) if you want to run them in Wokwi for VS Code or the Wokwi CLI.
 
 **Honest notes:** Wokwi has no built in TMP36, so `wokwi/tmp36.chip.c` adds one with the real transfer function. Wokwi has no DC fan part, so the fan output on D6 is shown on the logic analyzer instead of a spinning fan. The sketch is unchanged from `arduino/heat_management_system.ino`.
-
-Portfolio story: [Heat Management System](https://dwijjoshi14.github.io/#/work/heat-management-system)
 
 ---
 

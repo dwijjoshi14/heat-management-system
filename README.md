@@ -60,6 +60,21 @@ The same files are in [`wokwi/`](wokwi/) if you want to run them in Wokwi for VS
 
 ---
 
+## Figures
+
+![Threshold control curve, inverted PMOS gate duty, and TMP36 ADC quantization](docs/control_curve.png)
+
+![Circuit schematic with the pins from the sketch](docs/circuit.png)
+
+`python3 tools/plot_control.py` (matplotlib) draws both. It parses the
+thresholds and fan values out of `arduino/heat_management_system.ino`, so the
+curve is the sketch's actual control law: threshold switching, not PID. The
+right panel is the TMP36 conversion the sketch uses read through the Uno's
+10-bit ADC, where one count is about 0.49 C. The schematic shows the design
+as described, including the PMOS high-side switch; the Wokwi build has no
+fan or PMOS part and shows the D6 PWM on a logic analyzer instead, and no
+transistor part number or fan supply voltage is recorded in this repo.
+
 ## Control Logic
 
 | Temperature | Fan Speed | LED Color |
@@ -84,7 +99,11 @@ heat-management-system/
 ├── cpp/
 │   └── logic_test.cpp               # Standalone C++ logic validator
 ├── docs/
-│   └── circuit-screenshot.png       # Tinkercad circuit diagram
+│   ├── circuit-screenshot.png       # Tinkercad circuit diagram
+│   ├── control_curve.png            # threshold curve + ADC quantization
+│   └── circuit.png                  # schematic from the sketch pins
+├── tools/
+│   └── plot_control.py              # draws the two docs figures
 ├── wokwi/
 │   ├── sketch.ino                   # Same sketch, runnable in Wokwi
 │   ├── diagram.json                 # Uno, LCD, strip, TMP36 chip, logic analyzer

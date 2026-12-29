@@ -125,8 +125,7 @@ def circuit_figure():
 
 
 def main() -> int:
-    control_figure()
-    circuit_figure()
+    control_figure()  # circuit.png comes from tools/simulate_thermal.py
     return 0
 
 

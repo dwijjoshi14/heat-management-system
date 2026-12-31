@@ -167,6 +167,12 @@ g++ cpp/logic_test.cpp -o logic_test
 
 ---
 
+## CAD model and simulation
+
+![Simulation](docs/simulation.gif)
+
+Simulation tested: closed loop simulation settles at 64.73 C mean with a 65.15 C peak. The portfolio CAD model is in [`cad/`](cad/): a parametric CadQuery assembly with 47 named parts and 35,920 triangles ([`heat-management-system.glb`](cad/heat-management-system.glb), [`heat-management-system.step.gz`](cad/heat-management-system.step.gz)), designed, modelled and validated against its intended extents of 320 x 210 x 90 mm.
+
 ## Built With
 
 `C++` · `Arduino` · `Tinkercad` · `Wokwi` · `PWM` · `ADC` · `LiquidCrystal` · `Adafruit NeoPixel`
